@@ -23,7 +23,7 @@ Long description of module's purpose
     'data': [
         # 'security/ir.model.access.csv',
         'views/base_model_view.xml',
-        "wizards/transiend_model.py"
+        "wizards/transient_model_view.xml"
         # 'views/templates.xml',
     ],
     # only loaded in demonstration mode

@@ -4,7 +4,7 @@
         <field name="model">transient.model</field>
         <field name="arch" type="xml">
             <form string="Tạo chó mới">
-                <field name="Tên"/>
+                <field name="name"/>
                 <footer>
                     <button string="Tạo chó" name="action_create_dog" type="object" class="oe_highlight" />
                 </footer>
