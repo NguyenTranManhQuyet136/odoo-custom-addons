@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_student_user,access.student.user,model_student,group_student_user,1,0,0,0
+access_teacher_user,access.teacher.user,model_teacher,group_student_user,1,0,1,0
+access_people_user,access.people.user,model_people,group_student_user,1,0,1,0
+access_model_manager,access.model.manager,model_student,group_student_manager,1,1,1,1

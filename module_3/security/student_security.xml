@@ -1,0 +1,38 @@
+<odoo>
+    <data noupdate="0">
+        <record id="module_category_student" model="ir.module.category">
+            <field name="name">Student Management</field>
+            <field name="description">Phân quyền cho module sinh viên</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="privilege_student_management" model="res.groups.privilege">
+            <field name="name">Student Access</field>
+            <field name="category_id" ref="module_category_student" />
+        </record>
+
+        <record id="group_student_user" model="res.groups">
+            <field name="name">Người dùng</field>
+            <field name="privilege_id" ref="privilege_student_management" />
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+        </record>
+
+        <record id="group_student_manager" model="res.groups">
+            <field name="name">Quản lí</field>
+            <field name="privilege_id" ref="privilege_student_management" />
+            <field name="implied_ids" eval="[(4, ref('group_student_user'))]" />
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" />
+        </record>
+
+        <record id="rule_student_user_see_active" model="ir.rule">
+            <field name="name">User chỉ thấy sinh viên đang học</field>
+            <field name="model_id" ref="model_student" />
+            <field name="domain_force">[('status', '=', 'active')]</field>
+            <field name="groups" eval="[(4, ref('group_student_user'))]" />
+            <field name="perm_read" eval="1" />
+            <field name="perm_write" eval="0" />
+            <field name="perm_create" eval="0" />
+            <field name="perm_unlink" eval="0" />
+        </record>
+    </data>
+</odoo>

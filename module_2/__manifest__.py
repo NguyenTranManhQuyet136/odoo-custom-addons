@@ -16,6 +16,8 @@ Long description of module's purpose
     'category': 'Uncategorized',
     'version': '0.1',
     "data" : [
+        "security/player_security.xml",
+        "security/ir.model.access.csv",
         "views/player_views.xml",
     ],
 

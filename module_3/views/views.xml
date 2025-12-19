@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="teacher_view_list" model="ir.ui.view">
+        <field name="name">teacher.list</field>
+        <field name="model">teacher</field>
+        <field name="arch" type="xml">
+            <list string="Giáo viên">
+                <!-- <field name="people_id"/> -->
+                <field name="name" />
+                <field name="age" />
+                <field name="mgv" />
+                <field name="class_name" />
+            </list>
+        </field>
+    </record>
+
+    <record id="teacher_view_form" model="ir.ui.view">
+        <field name="name">teacher.form</field>
+        <field name="model">teacher</field>
+        <field name="arch" type="xml">
+            <form string="Teacher">
+                <sheet>
+                    <group>
+                        <!-- <field name="people_id"/> -->
+                        <field name="name" />
+                        <field name="age" />
+                        <field name="mgv" />
+                        <field name="class_name" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="student_view_list" model="ir.ui.view">
+        <field name="name">student.list</field>
+        <field name="model">student</field>
+        <field name="arch" type="xml">
+            <list string="Học sinh">
+                <field name="name" />
+                <field name="age" />
+                <field name="msv" />
+                <field name="class_name" />
+                <field name="status" />
+                <field name="gpa" />
+            </list>
+        </field>
+    </record>
+
+    <record id="student_view_form" model="ir.ui.view">
+        <field name="name">student.form</field>
+        <field name="model">student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="age" />
+                        <field name="msv" />
+                        <field name="class_name" />
+                        <field name="status" />
+                        <field name="gpa" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="vip_student_view_list" model="ir.ui.view">
+        <field name="name">vip_student.list</field>
+        <field name="model">vip_student</field>
+        <field name="arch" type="xml">
+            <list string="Học sinh Giỏi">
+                <field name="name" />
+                <field name="age" />
+                <field name="msv" />
+                <field name="class_name" />
+                <field name="status" />
+                <field name="hocbong" decoration-success="hocbong == 'xuat_sac'" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <record id="vip_student_view_form" model="ir.ui.view">
+        <field name="name">vip_student.form</field>
+        <field name="model">vip_student</field>
+        <field name="arch" type="xml">
+            <form string="Thông tin Học sinh Giỏi">
+                <sheet>
+                    <group>
+                        <group string="Thông tin chung">
+                            <field name="name" />
+                            <field name="age" />
+                            <field name="msv" />
+                        </group>
+                        <group string="Học tập">
+                            <field name="class_name" />
+                            <field name="status" />
+                            <field name="hocbong" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_employee_form_inherit_student" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.student</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="placeholder">Tên học sinh</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_tree_inherit_student" model="ir.ui.view">
+        <field name="name">hr.employee.tree.inherit.student</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="string">Tên học sinh</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="teacher_action" model="ir.actions.act_window">
+        <field name="name">Danh sách giáo viên</field>
+        <field name="res_model">teacher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="student_action" model="ir.actions.act_window">
+        <field name="name">Danh sách sinh viên</field>
+        <field name="res_model">student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="student_vip_action" model="ir.actions.act_window">
+        <field name="name">Danh sách sinh viên giỏi</field>
+        <field name="res_model">vip_student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_student_employee" model="ir.actions.act_window">
+        <field name="name">Học sinh (HR)</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">kanban,list,form,activity,graph,pivot</field>
+    </record>
+
+    <menuitem id="people_menu" name="Quản lý nhân sự" />
+    <menuitem id="teacher_menu" parent="people_menu" name="Giáo viên" action="teacher_action" />
+    <menuitem id="student_menu" parent="people_menu" name="Sinh viên" action="student_action" />
+    <menuitem id="student_vip_menu" parent="people_menu" name="Sinh viên Giỏi"
+        action="student_vip_action" />
+    <menuitem id="people_management" parent="people_menu" name="Học sinh (HR)"
+        action="action_student_employee" />
+
+</odoo>

@@ -1,5 +1,5 @@
 {
-    'name': "my_module",
+    'name': "module_basic_field",
 
     'summary': "Short (1 phrase/line) summary of the module's purpose",
 
@@ -22,12 +22,8 @@ Long description of module's purpose
     # always loaded
     'data': [
         # 'security/ir.model.access.csv',
-        'views/views.xml',
-        'views/templates.xml',
+        'views/people_views.xml',
     ],
     # only loaded in demonstration mode
-    # 'demo': [
-    #     'demo/demo.xml',
-    # ],
 }
 
